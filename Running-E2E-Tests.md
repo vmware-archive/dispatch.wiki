@@ -40,8 +40,8 @@ kubectl get service -n kong api-gateway-kongproxy
 NAME                    TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)                      AGE
 api-gateway-kongproxy   NodePort   10.101.239.54   <none>        80:31133/TCP,443:30985/TCP   10m
 
-export API_GATEWAY_HTTPS_HOST=https://192.168.64.23:31133
-export API_GATEWAY_HTTPS_HOST=http://192.168.64.23:30985
+export API_GATEWAY_HTTPS_HOST=https://192.168.64.23:30985
+export API_GATEWAY_HTTPS_HOST=http://192.168.64.23:31133
 ```
 
 Run e2e test script:
