@@ -1,42 +1,61 @@
-# Cutting a Release
+# Dispatch Releases
 
-The current process for cutting a release is manual.  This page simply documents the steps.  It's assumed that this all becomes automated as part of CI.
+Dispatch is release roughly weekly.  It is currently a human driven event, and this document records the process of cutting a new release, as well as on-going book-keeping to help manage change.
 
-## Pushing Latest Images
+## Ongoing Development
 
-1. Make sure your environment is clean!  You don't want to push code which only exists on your laptop.
+The following items refer to tasks which are part of ongoing development, but will play into the release process.
 
-2. Build the binaries:
-  ```
-  make linux
-  ```
+### CHANGELOG.md
 
-3. Log into the docker repository you are pushing to.
+As part of daily on-going development, developers are expected to update the CHANGELOG.md file at the root of the dispatch repository.  Changes/features should be added to top of the document in the [unreleased](https://github.com/vmware/dispatch/blob/master/CHANGELOG.md#unreleased---git-compare) section.  It is up to everyone to make sure this is up-to-date.  Code reviewers should not approve changes which are not recorded in the CHANGELOG.md.  While not all changes need to go into release notes (and therefore the CHANGELOG.md), it's never a bad idea to add your change anyway.
 
-4. Push the images. Note that we specify the image tag here:
-  ```
-  CI=1 IMAGE_TAG=v0.1.2 PUSH_IMAGES=1 make ci-images
-  ```
+### Docs
 
-## Pushing Latest Charts
+Documentation should continuously be updated as features and changes are added to the code.  The documentation is built out of the `gh-pages` branch, as opposed to `master`.  Therefore, developers should update the documentation in `master` as the features are added, then upon release the `gh-pages` branch is updated so that the published documentation always matches the release.
 
-1. Make sure that the version in the Dispatch chart is correct.  If not, simply edit the `charts/dispatch/Chart.yml` file (make sure to push the change).  Do not reuse versions!
+## Release Process
 
-2. Push the charts:
-  ```
-  ./scripts/push-charts.sh
-  ```
+### Create release notes
 
-## Tag the Release in GitHub
+The release notes for each release are reflected as "posts".  Add a new file in the docs/_posts/ directory.  The file should follow the naming convention `<year>-<month>-<day>-v<major>-<minor>-<patch>-release.md` (e.g. 2018-06-06-v0-1-16-release.md).
 
-Releases follow semver prefixed with a "v" (i.e. v0.1.2)
+The contents of the file should be built from the CHANGELOG.md, however simply cutting and pasting is probably not sufficient.  The release notes should be clear and show example usage where appropriate.  They are intended to be customer/user facing.
 
-## Add the CLI Binaries
+Each post should contain the following begin with the following (substituting release specific info):
 
-1. Build the binaries: 
-  ```
-  make cli-linux
-  make cli-darwin
-  ```
+```
+---
+layout: post
+title: "v0.1.16 Dispatch Release"
+year: 2018
+---
 
-2. Add the binaries (bin/dispatch-darwin, bin/dispatch-linux) to the release.
+# v0.1.16 Dispatch Release
+
+[Download v0.1.16](https://github.com/vmware/dispatch/releases/tag/v0.1.16)
+```
+
+Beyond this, the release notes should have headings for each change/feature.  See existing posts for examples, and try to follow patterns to create consistent release notes.
+
+### Update the CHANGELOG.md
+
+1. Update the `Unreleased` heading to reflect the current release (follow the pattern).
+
+2. Add a new `Unreleased` heading (as before) with an updated git compare.
+
+### Submit PR
+
+PR should include both the updates to the CHANGELOG.md and the new post.  Add the `run-e2e` tag to ensure that the release passes e2e before we actually create the release artifacts.
+
+### Trigger Release
+
+1. Go to the [dispatch-release](https://ci.dispatchframework.io/teams/main/pipelines/dispatch-release) CI job (you will need to login).
+
+2. Open the "patch" and click the "+" to initiate a release.
+
+### Update published docs
+
+1. Copy the current documentation to the `gh-pages` branch.  This is not super straight-forward as the paths are a bit different (docs is now the root dir).  We need a script for this.
+
+2. Push the updated docs to `origin/gh-pages`
