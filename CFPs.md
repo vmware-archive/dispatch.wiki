@@ -8,15 +8,13 @@
 
 **Title**: What is serverless useful for? Building a multi-cloud automation with Dispatch
 
-**Abstract**: Having a homogeneous infrastructure is a blessing, but many of us have to deal with multiple clouds/infra providers in our daily work. We also need to manage a mixture of legacy and cloud native applications. How can we automate IT operations across such a wide variety of applications and environments?
+**Abstract**: Having a homogeneous infrastructure is a blessing, but many of us have to deal with multiple clouds in our daily work. We also need to manage legacy and cloud native applications. How can we automate IT across such a wide variety of environments?
 
-Enter Dispatch, a kubernetes native open-source serverless platform aimed at enterprise environments.  Dispatch includes an extensible CloudEvents based event bus with a driver interface to import events from just about any event source (including kubernetes, vSphere, AWS, etc).  Other enterprise features include multi-tenancy, RBAC, image management and Kong based API gateway.
+Enter Dispatch, a kubernetes native, open-source serverless platform aimed at enterprise environments. Included is an extensible CloudEvents based event bus with a driver interface to import events from any event source (including kubernetes, vSphere, AWS, etc).
 
-IT operations can now replace the mountain of questionably organized scripts and run books with functions, written in a wide variety of languages, triggered by events, all managed by Dispatch. 
+IT can now replace the mountain of questionably organized scripts and run books with functions, written in a wide variety of languages, triggered by events, all managed by Dispatch.
 
-We will briefly explain what serverless is, and why we believe IT operations is a perfect use-case. Next we will demonstrate how to build an automation that connects multiple clouds (AWS, Azure, VMware) and services via events and Dispatch.
-
-We will also cover topics of debugging and security, and how we are trying to address them.
+We will explain why we believe IT operations is a perfect serverless use-case. Next we will demonstrate how to build automation that connects multiple clouds and services via events and Dispatch.
 
 
 ## All Things Open 2018
