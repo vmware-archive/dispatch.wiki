@@ -2,6 +2,17 @@
 
 Dispatch is release roughly weekly.  It is currently a human driven event, and this document records the process of cutting a new release, as well as on-going book-keeping to help manage change.
 
+## Schedule
+
+
+| Version | Release Engineer |
+| ------- | ---------------- |
+| 0.1.18  | Russell Jew      |
+| 0.1.19  | Zimeng Yang      |
+| 0.1.20  | Berndt Jung      |
+| 0.1.21  | Ivan Mikushin    |
+
+
 ## Ongoing Development
 
 The following items refer to tasks which are part of ongoing development, but will play into the release process.
