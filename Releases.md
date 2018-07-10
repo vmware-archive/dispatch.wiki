@@ -10,9 +10,10 @@ Dispatch is release roughly weekly.  It is currently a human driven event, and t
 | 0.1.18  | Russell Jew       |
 | 0.1.19  | Zimeng Yang       |
 | 0.1.20  | Berndt Jung       |
-| 0.1.21  | Ivan Mikushin     |
-| 0.1.22  | Karol Stepniewski |
-| 0.1.23  | Sabari Murugesan  |
+| 0.1.21  | Nick Tenczar      |
+| 0.1.22  | Ivan Mikushin     |
+| 0.1.23  | Karol Stepniewski |
+| 0.1.24  | Sabari Murugesan  |
 | ...     | repeat            |
 
 
