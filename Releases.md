@@ -71,6 +71,10 @@ PR should include both the updates to the CHANGELOG.md and the new post.  Add th
 
 ### Update published docs
 
-1. Copy the current documentation to the `gh-pages` branch.  This is not super straight-forward as the paths are a bit different (docs is now the root dir).  We need a script for this.
+Documentation is served out of the `gh-pages` branch.  This branch has `docs` as the root dir, therefore copying over the files is not very straightforward.  A script has been created to make this easy though:
 
-2. Push the updated docs to `origin/gh-pages`
+```
+./scripts/update-docs.sh [version]
+```
+
+The updates should be live within a minute or so.
