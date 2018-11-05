@@ -49,7 +49,7 @@ Create dispatch config file $HOME/.dispatch/config.json like this:
 ```bash
 cat $HOME/.dispatch/config.json
 {
-    "host": "<DISPATCH_HOST>",
+    "host": "${DISPATCH_HOST}",
     "port": 8080,
     "organization": "dispatch",
     "insecure": true,
