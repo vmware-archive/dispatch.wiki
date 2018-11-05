@@ -11,6 +11,7 @@ Deploy the OVA to the environment of your choice. Whether it's vSphere or VMware
 
 ### Start the OVA
 Once the OVA started, login with `root` user (only for alpha version) and password you configured during OVA deployment. You can use dispatch right away - the CLI inside the VM is preconfigured and can be used to deploy functions! 
+![Dispatch VM comes with CLI preinstalled](https://i.imgur.com/Gx8M7I0.png)
  
 ## Download Dispatch CLI
 You may run dispatch CLI locally, and point it to your Dispatch VM. 
