@@ -1,13 +1,21 @@
-Available e2e test, skipped part will be back in the future
-1. images.bats (Part skipped for dispatch solo)
-2. functions.bats (Part skipped for dispatch solo)
-3. apis.bats
-4. secrets.bats
-5. events.bats (All skipped for dispatch solo)
-6. services.bats (All skipped for dispatch solo)
-7. login.bats (All skipped for dispatch solo)
-8. organizations.bats (All skipped for dispatch solo)
-9. clean.bats
+# Run E2E Test for Dispatch Solo
+Run dispatch solo server
+For MacOS
+```bash
+make darwin
+cp ./bin/dispatch-darwin /usr/local/bin/dispatch
+./bin/dispatch-server-darwin
+```
+For Linux
+```bash
+make linux
+cp ./bin/dispatch-linux /usr/local/bin/dispatch
+./bin/dispatch-server-linux
+```
+Run e2e test script:
+```
+INSTALL_DISPATCH=0 ./e2e/scripts/run-e2e.sh e2e/tests/images.bats
+```
 
 # Run E2E Tests Locally
 
@@ -55,23 +63,6 @@ export API_GATEWAY_HTTPS_HOST=https://$(minikube ip):$(kubectl get service -n ko
 export API_GATEWAY_HTTP_HOST=http://$(minikube ip):$(kubectl get service -n kong api-gateway-kongproxy -o json | jq -r .spec.ports[0].nodePort)
 ```
 
-Run e2e test script:
-```
-INSTALL_DISPATCH=0 ./e2e/scripts/run-e2e.sh e2e/tests/images.bats
-```
-
-# Run E2E Test for Dispatch Solo
-Run dispatch solo server
-For MacOS
-```bash
-make dispatch-server-darwin
-./bin/dispatch-server-darwin local
-```
-For Linux
-```bash
-make dispatch-server-linux
-./bin/dispatch-server-linux local
-```
 Run e2e test script:
 ```
 INSTALL_DISPATCH=0 ./e2e/scripts/run-e2e.sh e2e/tests/images.bats
