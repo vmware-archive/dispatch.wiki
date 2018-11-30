@@ -5,7 +5,7 @@ Dispatch can be installed as an all-in-one OVA. OVA can be deployed in vSphere o
 For the best experience, make sure to check out our [quick start guide for Dispatch Solo OVA](https://www.youtube.com/watch?v=JU-zp1dTC58).
 
 ## Download Dispatch OVA
-You can download dispatch OVA from [here: Download Dispatch SoloOVA](http://vmware-dispatch.s3-website-us-west-2.amazonaws.com/ova/dispatch-latest-solo.ova).
+You can download dispatch OVA from [here](http://vmware-dispatch.s3-website-us-west-2.amazonaws.com/ova/dispatch-latest-solo.ova).
 
 ### Deploy the OVA
 Deploy the OVA to the environment of your choice. Whether it's vSphere or VMware Fusion/Workstation, you will be prompted to provide some configuration options. Configure those that you need, but if you have DHCP enabled, only password field should be required:
